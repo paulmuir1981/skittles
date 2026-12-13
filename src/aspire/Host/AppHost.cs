@@ -1,11 +1,11 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var webapi = builder.AddProject<Projects.Server>("webapi")
+var webapi = builder.AddDotnetProject("webapi", "../../api/Server")
     .WithUrlForEndpoint("https", url => url.DisplayText = "Swagger (HTTPS)")
     .WithUrlForEndpoint("http", url => url.DisplayText = "Swagger (HTTP)")
     .WithHttpHealthCheck("/health");
 
-builder.AddProject<Projects.Client>("blazor")
+builder.AddDotnetProject("blazor", "../../apps/blazor/Client")
     .WithExternalHttpEndpoints()
     .WithUrlForEndpoint("https", url => url.DisplayText = "Home (HTTPS)")
     .WithUrlForEndpoint("http", url => url.DisplayText = "Home (HTTP)")
