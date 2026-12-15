@@ -1,4 +1,5 @@
 ﻿using Aspire.Hosting;
+using Aspire.Hosting.Dotnet;
 using Microsoft.Extensions.Logging;
 
 namespace Skittles.Host.Tests;
@@ -11,12 +12,12 @@ public class EnvironmentVariableValuesTest : HostTestBase
         var builder = await DistributedApplicationTestingBuilder
             .CreateAsync<Projects.Host>();
 
-        var frontend = builder.CreateResourceBuilder<ProjectResource>("blazor");
+        var frontend = builder.CreateResourceBuilder<DotnetProjectResource>("blazor");
 
         var serviceProvider = builder.Services.BuildServiceProvider();
         var executionContextOptions = new DistributedApplicationExecutionContextOptions(DistributedApplicationOperation.Publish)
         {
-            ServiceProvider = serviceProvider
+            Services = serviceProvider
         };
         var executionContext = new DistributedApplicationExecutionContext(executionContextOptions);
 
