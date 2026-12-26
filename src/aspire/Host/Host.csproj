@@ -15,6 +15,7 @@
     <PackageReference Include="Aspire.Hosting.AppHost" />
     <PackageReference Include="Aspire.Hosting.Dotnet" />
     <PackageReference Include="MessagePack" />
+    <PackageReference Include="YamlDotNet" />
     <ProjectReference Include="..\..\api\Server\Server.csproj" />
     <ProjectReference Include="..\..\apps\blazor\Client\Client.csproj" />
   </ItemGroup>
